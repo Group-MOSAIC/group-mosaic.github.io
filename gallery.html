@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery — MOSAIC Lab</title>
+  <meta name="description" content="Photo gallery from MOSAIC Lab, IIT Gandhinagar">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">
+        <img src="images/logo.png" alt="MOSAIC Lab" style="height: 42px; width: auto;">
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="people.html">People</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="gallery.html" class="active">Gallery</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="teaching.html">Teaching</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="page-header">
+    <div class="container">
+      <h1>Gallery</h1>
+      <p>Lab life, conferences, events, and more</p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       GALLERY
+       
+       ✏️ TO ADD A PHOTO:
+       1. Save your photo in thumbs/ folder (600×400px recommended)
+       2. Copy one <div class="gallery-item"> block
+       3. Change the src and data-caption
+       
+       The hover caption appears automatically from data-caption.
+       ============================================================ -->
+  <section class="section">
+    <div class="container">
+
+     <div class="gallery-slideshow-container">
+  
+  <div class="gallery-slide active">
+  <img src="images/Group_pic1.jpeg" alt="Lab group picture">
+  <p class="gallery-caption">MOSAIC Lab dinner </p>
+</div>
+
+<div class="gallery-slide">
+  <img src="images/MR_CompFlu.jpeg" alt="Conference presentation">
+  <p class="gallery-caption">Prof. Mithun presenting his work at CompFlu 2025, IISc Bangalore</p>
+</div>
+
+<div class="gallery-slide">
+  <img src="images/KYS_CompFlu.jpeg" alt="KYS_CompFlu">
+  <p class="gallery-caption">Yesha, Khushi and Shubham attended CompFlu 2025, IISc Bangalore</p>
+</div>
+
+  <button class="gallery-arrow arrow-left" aria-label="Previous Slide">&#10094;</button>
+  <button class="gallery-arrow arrow-right" aria-label="Next Slide">&#10095;</button>
+</div>
+
+<div class="gallery-dots-container">
+  <span class="gallery-dot active" data-index="0"></span>
+  <span class="gallery-dot" data-index="1"></span>
+  <span class="gallery-dot" data-index="2"></span>
+</div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>MOSAIC Lab</h4>
+          <p>Molecular Simulations, Soft Matter, AI &amp; Computational Biophysics</p>
+          <p style="margin-top:1rem;">IIT Gandhinagar<br>Palaj, Gandhinagar 382355<br>Gujarat, India</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="people.html">People</a></li>
+            <li><a href="research.html">Research</a></li>
+            <li><a href="publications.html">Publications</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Connect</h4>
+          <ul class="footer-links">
+            <li><a href="#">Google Scholar</a></li>
+            <li><a href="#">GitHub</a></li>
+            <li><a href="mailto:your.email@iitgn.ac.in">Email Us</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">&copy; 2026 MOSAIC Lab, IIT Gandhinagar. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

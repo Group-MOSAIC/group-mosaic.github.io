@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>People — MOSAIC Lab</title>
+  <meta name="description" content="Meet the team at MOSAIC Lab, IIT Gandhinagar">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- ═══════════════════════════════════════════════════════════
+       PEOPLE PAGE STYLES
+       You can move this into css/style.css if you prefer.
+       ═══════════════════════════════════════════════════════════ -->
+  <style>
+    /* ── Accordion sections ── */
+    .accordion-section {
+      margin-bottom: 1rem;
+      border: 1px solid var(--color-border);
+      border-radius: var(--card-radius);
+      overflow: hidden;
+      background: var(--color-bg-card);
+    }
+
+    .accordion-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 1.75rem;
+      cursor: pointer;
+      background: var(--color-bg-card);
+      border: none;
+      width: 100%;
+      text-align: left;
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      color: var(--color-primary-dark);
+      transition: background 0.3s;
+      user-select: none;
+    }
+
+    .accordion-header:hover {
+      background: var(--color-bg-alt);
+    }
+
+    .accordion-header-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .accordion-count {
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      color: var(--color-text-muted);
+      background: var(--color-bg-alt);
+      padding: 0.2rem 0.65rem;
+      border-radius: 20px;
+      font-weight: 600;
+    }
+
+    .accordion-arrow {
+      font-size: 1.2rem;
+      color: var(--color-text-muted);
+      transition: transform 0.3s;
+      flex-shrink: 0;
+    }
+
+    .accordion-section.open .accordion-arrow {
+      transform: rotate(180deg);
+    }
+
+    .accordion-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+    }
+
+    .accordion-section.open .accordion-body {
+      max-height: 5000px;
+    }
+
+    .accordion-inner {
+      padding: 0 1.75rem 1.75rem;
+    }
+
+    /* ── PI / Person profile cards ── */
+    .pi-profile-container {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      overflow: hidden;
+      gap: 2rem;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid var(--color-border);
+      align-items: start;
+    }
+
+    .pi-profile-container:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .pi-left-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .pi-photo-wrapper {
+      width: 200px;
+      height: 200px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 4px solid var(--color-bg-alt);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .pi-portrait {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .pi-social-links {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .social-icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--color-border);
+      color: #0A66C2;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+
+    .social-icon-btn:hover {
+      color: var(--color-primary);
+      border-color: var(--color-primary);
+      background: rgba(27,73,101,0.05);
+    }
+
+    .scholar-custom-img {
+      width: 18px;
+      height: 18px;
+      object-fit: contain;
+    }
+
+    .pi-right-column { min-width: 0; overflow-wrap: break-word; padding-right: 1.5rem; }
+
+    .pi-name {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      color: var(--color-primary-dark);
+      margin-bottom: 0.25rem;
+    }
+
+    .pi-role {
+      color: var(--color-accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 0.15rem;
+    }
+
+    .pi-dept {
+      font-size: 0.9rem;
+      color: var(--color-text-light);
+      margin-bottom: 0.75rem;
+    }
+
+    .pi-about-block h4 {
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: 0.3rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .pi-about-block p {
+      font-size: 0.95rem;
+      color: var(--color-text-light);
+    }
+
+    .pi-meta-footer p {
+      font-size: 0.92rem;
+      color: var(--color-text-light);
+    }
+
+    /* ── Alumni compact cards ── */
+    .alumni-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.25rem;
+      padding-top: 0.5rem;
+    }
+
+    .alumni-card {
+      background: var(--color-bg-alt);
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      border: 1px solid var(--color-border);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .alumni-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(27,73,101,0.08);
+    }
+
+    .alumni-name {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      color: var(--color-primary-dark);
+      margin-bottom: 0.15rem;
+    }
+
+    .alumni-degree {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--color-accent);
+      margin-bottom: 0.4rem;
+    }
+
+    .alumni-position {
+      font-size: 0.88rem;
+      color: var(--color-text-light);
+      margin-bottom: 0.5rem;
+    }
+
+    .alumni-card .social-icon-btn {
+      width: 28px;
+      height: 28px;
+      font-size: 0.72rem;
+      color: #0A66C2;
+      border-color: #0A66C2;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .pi-profile-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .pi-left-column { align-items: center; }
+      .alumni-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">
+        <img src="images/logo.png" alt="MOSAIC Lab" style="height: 42px; width: auto;">
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="people.html" class="active">People</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="teaching.html">Teaching</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="page-header">
+    <div class="container">
+      <h1>People</h1>
+      <p>The minds behind MOSAIC Lab</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+
+
+      <!-- ══════════════════════════════════════════════════════════
+           SECTION 1: PRINCIPAL INVESTIGATOR  (open by default)
+           ══════════════════════════════════════════════════════════ -->
+      <div class="accordion-section open">
+        <button class="accordion-header" onclick="this.parentElement.classList.toggle('open')">
+          <span class="accordion-header-left">
+            Principal Investigator
+          </span>
+          <span class="accordion-arrow">▾</span>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-inner">
+
+            <div class="pi-profile-container">
+              <div class="pi-left-column">
+                <div class="pi-photo-wrapper">
+                  <img src="images/Mithun Radhakrishna.jpg" alt="Dr Mithun Radhakrishna" class="pi-portrait">
+                </div>
+                <div class="pi-social-links">
+                  <a href="mailto:mithunr@iitgn.ac.in" class="social-icon-btn email-btn" title="Email"><i>✉</i></a>
+                  <a href="https://scholar.google.com/citations?user=hWy2PEwAAAAJ&hl=en&oi=ao" target="_blank" rel="noopener" class="social-icon-btn scholar-btn" title="Google Scholar">
+                    <img src="images/Google_Scholar_logo.svg.png" alt="Scholar" class="scholar-custom-img">
+                  </a>
+                 
+                  <a href="https://www.linkedin.com/in/mithun-radhakrishna-93b84413/" target="_blank" rel="noopener" class="social-icon-btn linkedin-btn" title="LinkedIn"><span>in</span></a>
+                </div>
+              </div>
+              <div class="pi-right-column">
+                <h3 class="pi-name">Dr Mithun Radhakrishna</h3>
+                <p class="pi-role">Associate Professor</p>
+                <p class="pi-dept">Department of Chemical Engineering</p>
+                <div class="pi-about-block">
+                  <h4>About</h4>
+                  <p>
+                    Dr. Mithun received his Ph.D. in Chemical Engineering from Columbia University under Prof. Sanat K. Kumar, where he studied protein–surface interactions and the effect of surface curvature on protein stability using lattice Monte Carlo simulations. He then worked as a Postdoctoral Researcher at the University of Illinois at Urbana-Champaign with Prof. Charles Sing on charged polymer systems, combining mean-field theories with Gibbs Ensemble Monte Carlo simulations. He joined IIT Gandhinagar in December 2016 and leads the MOSAIC Lab, where his group uses molecular simulations, multiscale modeling, enhanced sampling, and machine learning to understand the molecular mechanisms governing soft matter and biological systems.
+                  </p>
+                </div>
+                <div class="pi-meta-footer">
+                  <p><strong>Office:</strong> AB 5/312</p>
+                  <p><strong>VOIP:</strong> 2523</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div><!-- /accordion PI -->
+
+
+      <!-- ══════════════════════════════════════════════════════════
+           SECTION 2: PhD STUDENTS  (open by default)
+           
+           ✏️ TO ADD A PhD STUDENT:
+           Copy a pi-profile-container block and paste before the
+           "ADD MORE PhD STUDENTS" comment.
+           ══════════════════════════════════════════════════════════ -->
+      <div class="accordion-section open">
+        <button class="accordion-header" onclick="this.parentElement.classList.toggle('open')">
+          <span class="accordion-header-left">
+            PhD Students
+            <span class="accordion-count">5</span>
+          </span>
+          <span class="accordion-arrow">▾</span>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-inner">
+
+            <!-- Anushka -->
+            <div class="pi-profile-container">
+              <div class="pi-left-column">
+                <div class="pi-photo-wrapper">
+                  <img src="images/Anushka_pic.jpeg" alt="Anushka Biswas" class="pi-portrait">
+                </div>
+                <div class="pi-social-links">
+                  <a href="mailto:anushkabiswas@iitgn.ac.in" class="social-icon-btn email-btn" title="Email"><i>✉</i></a>
+                  <a href="https://in.linkedin.com/in/anushkab2703" target="_blank" rel="noopener" class="social-icon-btn linkedin-btn" title="LinkedIn"><span>in</span></a>
+                  
+                </div>
+              </div>
+              <div class="pi-right-column">
+                <h3 class="pi-name">Anushka Biswas</h3>
+                <div class="pi-meta-footer" style="margin-top:0.5rem; margin-bottom:1rem; font-size:0.95rem;">
+                  <p style="margin-bottom:0.3rem;"><strong>Joining Date:</strong> October 2021</p>
+                  <p style="margin-bottom:0.3rem;"><strong>Education:</strong></p>
+                  <ul style="margin-left:1.5rem; color:var(--color-text-light); list-style-type:disc; line-height:1.6;">
+                    <li>B.Tech in Biotechnology, NIT Durgapur </li>
+                  </ul>
+                </div>
+                <div class="pi-about-block">
+                  <h4>Current Research Area</h4>
+                  <p>Anushka studies how conformational gating and active-site loop dynamics govern substrate selectivity in metalloenzymes such as fungal laccases, using all-atom MD simulations, Markov State Models, free energy calculations, and transition path theory.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Reshob -->
+            <div class="pi-profile-container">
+              <div class="pi-left-column">
+                <div class="pi-photo-wrapper">
+                  <img src="images/Routh_pic.jpeg" alt="Reshob Routh" class="pi-portrait">
+                </div>
+                <div class="pi-social-links">
+                  <a href="mailto:reshob.routh@iitgn.ac.in" class="social-icon-btn email-btn" title="Email"><i>✉</i></a>
+                  <a href="https://www.linkedin.com/in/reshob-routh-82b3aa431/" target="_blank" rel="noopener" class="social-icon-btn linkedin-btn" title="LinkedIn"><span>in</span></a>
+                  
+                </div>
+              </div>
+              <div class="pi-right-column">
+                <h3 class="pi-name">Reshob Routh</h3>
+                <div class="pi-meta-footer" style="margin-top:0.5rem; margin-bottom:1rem; font-size:0.95rem;">
+                  <p style="margin-bottom:0.3rem;"><strong>Joining Date:</strong> January 2023</p>
+                  <p style="margin-bottom:0.3rem;"><strong>Education:</strong></p>
+                  <ul style="margin-left:1.5rem; color:var(--color-text-light); list-style-type:disc; line-height:1.6;">
+                    <li>B.Tech in Biotechnology, Heritage Institute of Technology, Kolkata </li>
+                    <li>M.Tech in Biotechnology, NIT Rourkela </li>
+                  </ul>
+                </div>
+                <div class="pi-about-block">
+                  <h4>Current Research Area</h4>
+                  <p>Reshob develops AI-guided computational strategies for discovering cryptic binding pockets in proteins. His work combines enhanced sampling, mutation-driven conformational engineering, and machine learning to expose hidden druggable sites and enable rational drug design against previously undruggable targets.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Yesha -->
+            <div class="pi-profile-container">
+              <div class="pi-left-column">
+                <div class="pi-photo-wrapper">
+                  <img src="images/Yesha_pic.jpg" alt="Yesha Pandit" class="pi-portrait">
+                </div>
+                <div class="pi-social-links">
+                  <a href="mailto:yesha.pandit@iitgn.ac.in" class="social-icon-btn email-btn" title="Email"><i>✉</i></a>
+                  <a href="https://in.linkedin.com/in/yesha-pandit-066831247" target="_blank" rel="noopener" class="social-icon-btn linkedin-btn" title="LinkedIn"><span>in</span></a>
+                  
+                </div>
+              </div>
+              <div class="pi-right-column">
+                <h3 class="pi-name">Yesha Pandit</h3>
+                <div class="pi-meta-footer" style="margin-top:0.5rem; margin-bottom:1rem; font-size:0.95rem;">
+                  <p style="margin-bottom:0.3rem;"><strong>Joining Date:</strong> July 2025</p>
+                  <p style="margin-bottom:0.3rem;"><strong>Education:</strong></p>
+                  <ul style="margin-left:1.5rem; color:var(--color-text-light); list-style-type:disc; line-height:1.6;">
+                    <li>B.Sc (Hons.), Maharaja Sayajirao University of Baroda </li>
+                    <li>M.Sc in Microbiology, Maharaja Sayajirao University of Baroda </li>
+                  </ul>
+                </div>
+                <div class="pi-about-block">
+                  <h4>Current Research Area</h4>
+                  <p>Yesha investigates the selective transport mechanisms of the nuclear pore complex using molecular simulations, and leverages AI models trained on simulation-derived features to design biomimetic artificial membranes with optimized selectivity and transport properties.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- ✏️ ADD MORE PhD STUDENTS HERE — copy any pi-profile-container block above -->
+            <div class="pi-profile-container">
+              <div class="pi-left-column">
+                <div class="pi-photo-wrapper">
+                  <img src="images/KC_pic.jpeg" alt="Khushi Chinyoti" class="pi-portrait">
+                </div>
+                <div class="pi-social-links">
+                  <a href="mailto:khushi.chinyoti@iitgn.ac.in" class="social-icon-btn email-btn" title="Email"><i>✉</i></a>
+                  <a href="https://in.linkedin.com/in/khushi-chinyoti-ba4314209" target="_blank" rel="noopener" class="social-icon-btn linkedin-btn" title="LinkedIn"><span>in</span></a>
+                  
+                </div>
+              </div>
+              <div class="pi-right-column">
+                <h3 class="pi-name">Khushi Chinyoti</h3>
+                <div class="pi-meta-footer" style="margin-top:0.5rem; margin-bottom:1rem; font-size:0.95rem;">
+                  <p style="margin-bottom:0.3rem;"><strong>Joining Date:</strong> July 2025</p>
+                  <p style="margin-bottom:0.3rem;"><strong>Education:</strong></p>
+                  <ul style="margin-left:1.5rem; color:var(--color-text-light); list-style-type:disc; line-height:1.6;">
+                    <li>B.Sc in Life Sciences, Gargi College (Delhi University) </li>
+                    <li>M.Sc in Theoretical and Computational Chemistry, Central University of Punjab </li>
+                  </ul>
+                </div>
+                <div class="pi-about-block">
+                  <h4>Current Research Area</h4>
+                  <p>Khushi develops a multiscale computational framework: coupling substrate diffusion, enzyme conformational dynamics, and reaction mechanisms to rationally design immobilized enzyme catalysts, integrating simulation-derived descriptors with AI/ML models to predict optimal enzyme–support pairings for industrial biocatalysis.</p>
+                </div>
+              </div>
+            </div>
+            
+            <div class="pi-profile-container">
+              <div class="pi-left-column">
+                <div class="pi-photo-wrapper">
+                  <img src="images/Vishwa_pic.jpeg" alt="Vishwa Panchal" class="pi-portrait">
+                </div>
+                <div class="pi-social-links">
+                  <a href="mailto:vishwapanchal@iitgn.ac.in" class="social-icon-btn email-btn" title="Email"><i>✉</i></a>
+                  <a href="https://in.linkedin.com/in/vishwapanchal" target="_blank" rel="noopener" class="social-icon-btn linkedin-btn" title="LinkedIn"><span>in</span></a>
+                  
+                </div>
+              </div>
+              <div class="pi-right-column">
+                <h3 class="pi-name">Vishwa Panchal</h3>
+                <div class="pi-meta-footer" style="margin-top:0.5rem; margin-bottom:1rem; font-size:0.95rem;">
+                  <p style="margin-bottom:0.3rem;"><strong>Joining Date:</strong> December 2025</p>
+                  <p style="margin-bottom:0.3rem;"><strong>Education:</strong></p>
+                  <ul style="margin-left:1.5rem; color:var(--color-text-light); list-style-type:disc; line-height:1.6;">
+                    <li>B.Sc in Microbiology, SRKI, Veer Narmad South Gujarat University</li>
+                    <li>M.Sc in Microbiology, Maharaja Sayajirao University of Baroda</li>
+                  </ul>
+                </div>
+                <div class="pi-about-block">
+                  <h4>Current Research Area</h4>
+                  <p>Vishwa develops stochastic models of ribosomal translation elongation to understand how codon usage, tRNA availability, and mRNA secondary structure modulate elongation speed, and how these variations influence nascent chain folding, chaperone engagement, and the balance between productive folding and misfolding.</p>
+                </div>
+              </div>
+            </div>
+            
+
+          </div>
+        </div>
+      </div><!-- /accordion PhD -->
+
+
+      <!-- ══════════════════════════════════════════════════════════
+           SECTION 3: MASTER'S STUDENTS
+           ══════════════════════════════════════════════════════════ -->
+      <div class="accordion-section open">
+        <button class="accordion-header" onclick="this.parentElement.classList.toggle('open')">
+          <span class="accordion-header-left">
+            Master's Students
+            <span class="accordion-count">2</span>
+          </span>
+          <span class="accordion-arrow">▾</span>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-inner">
+
+            <!-- Anshuman -->
+            <div class="pi-profile-container">
+              <div class="pi-left-column">
+                <div class="pi-photo-wrapper">
+                  <img src="images/Anshuman_pic.jpeg" alt="Anshuman Singh" class="pi-portrait">
+                </div>
+                <div class="pi-social-links">
+                  <a href="mailto:anshuman.singh@iitgn.ac.in" class="social-icon-btn email-btn" title="Email"><i>✉</i></a>
+                  <a href="https://www.linkedin.com/in/mithun-radhakrishna-93b84413/" target="_blank" rel="noopener" class="social-icon-btn linkedin-btn" title="LinkedIn"><span>in</span></a>
+                  
+                </div>
+              </div>
+              <div class="pi-right-column">
+                <h3 class="pi-name">Anshuman Singh</h3>
+              
+                <div class="pi-meta-footer" style="margin-top:0.5rem; margin-bottom:1rem; font-size:0.95rem;">
+                 
+                  <p style="margin-bottom:0.3rem;"><strong>Joining Date:</strong> August 2025</p>
+                  <p style="margin-bottom:0.3rem;"><strong>Education:</strong></p>
+                  <ul style="margin-left:1.5rem; color:var(--color-text-light); list-style-type:disc; line-height:1.6;">
+                    <li>B.Tech in Chemical Engineering, Gujarat Technical University</li>
+                  </ul>
+                </div>
+                <div class="pi-about-block">
+                  <h4>Current Research Area</h4>
+                  <p>Anshuman integrates IoT-based real-time soil sensing with cloud-hosted machine learning to build an end-to-end platform for forecasting nutrient deficiencies, mapping crop suitability, and assessing agricultural risk across Indian farmlands.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- ✏️ ADD MORE MASTER'S STUDENTS HERE -->
+            
+            <div class="pi-profile-container">
+              <div class="pi-left-column">
+                <div class="pi-photo-wrapper">
+                  <img src="images/Kusuma_pic.jpeg" alt="Gannu Kusuma" class="pi-portrait">
+                </div>
+                <div class="pi-social-links">
+                  <a href="mailto:kusuma.gannu@iitgn.ac.in" class="social-icon-btn email-btn" title="Email"><i>✉</i></a>
+                  <a href="https://in.linkedin.com/in/gannu-kusuma" target="_blank" rel="noopener" class="social-icon-btn linkedin-btn" title="LinkedIn"><span>in</span></a>
+                  
+                </div>
+              </div>
+              <div class="pi-right-column">
+                <h3 class="pi-name">Gannu Kusuma</h3>
+              
+                <div class="pi-meta-footer" style="margin-top:0.5rem; margin-bottom:1rem; font-size:0.95rem;">
+                 
+                  <p style="margin-bottom:0.3rem;"><strong>Joining Date:</strong> August 2025</p>
+                  <p style="margin-bottom:0.3rem;"><strong>Education:</strong></p>
+                  <ul style="margin-left:1.5rem; color:var(--color-text-light); list-style-type:disc; line-height:1.6;">
+                    <li>B.Tech in Chemical Engineering, Jawaharlal Nehru Technological University Hyderabad</li>
+                  </ul>
+                </div>
+                <div class="pi-about-block">
+                  <h4>Current Research Area</h4>
+                  <p>Kusuma applies AI and machine learning techniques to analyze soil nutrient profiles and predict deficiency patterns, supporting data-driven decision-making for sustainable agriculture.</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div><!-- /accordion Master's -->
+
+
+
+      <!-- ══════════════════════════════════════════════════════════
+           SECTION 5: ALUMNI  (collapsed by default — no "open" class)
+           Uses compact card layout since there are many alumni.
+           
+           ✏️ TO ADD AN ALUMNUS:
+           Copy an <div class="alumni-card"> block and paste before
+           the "ADD MORE ALUMNI" comment.
+           ══════════════════════════════════════════════════════════ -->
+      <div class="accordion-section">
+        <button class="accordion-header" onclick="this.parentElement.classList.toggle('open')">
+          <span class="accordion-header-left">
+            Alumni
+            <span class="accordion-count">12</span>
+          </span>
+          <span class="accordion-arrow">▾</span>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-inner">
+
+            <!-- Sub-heading: PhD Alumni -->
+            <h4 style="font-family: var(--font-display); color: var(--color-primary); margin-bottom: 1rem; font-size: 1.1rem;">PhD Alumni</h4>
+            <div class="alumni-grid" style="margin-bottom: 2.5rem;">
+
+              <div class="alumni-card">
+                <h4 class="alumni-name">Dr. Deepshikha Ghosh</h4>
+                <div class="alumni-degree">Ph.D., 2026</div>
+                <div class="pi-social-links" style="justify-content: flex-start;">
+                  <a href="https://www.linkedin.com/in/deepshikha-ghosh21/" target="_blank" rel="noopener" class="social-icon-btn" title="LinkedIn">in</a>
+                </div>
+              </div>
+
+              <div class="alumni-card">
+                <h4 class="alumni-name">Dr. Nitin Kumar Singh</h4>
+                <div class="alumni-degree">Ph.D., 2024</div>
+                <p class="alumni-position">Post Doc Fellow, Michigan State University, US</p>
+                <div class="pi-social-links" style="justify-content: flex-start;">
+                  <a href="https://www.linkedin.com/in/nitin-kumar-singh-163179b4/" target="_blank" rel="noopener" class="social-icon-btn" title="LinkedIn">in</a>
+                </div>
+              </div>
+
+              <div class="alumni-card">
+                <h4 class="alumni-name">Dr. Rajesh Pavan Pothukuchi</h4>
+                <div class="alumni-degree">Ph.D., 2022</div>
+                <p class="alumni-position">Assistant Professor, Dept. of Chemical Engineering, IIT Kharagpur</p>
+                <div class="pi-social-links" style="justify-content: flex-start;">
+                  <a href="https://www.linkedin.com/in/rajeshpothukuchi/" target="_blank" rel="noopener" class="social-icon-btn" title="LinkedIn">in</a>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Sub-heading: M.Tech Alumni -->
+            <h4 style="font-family: var(--font-display); color: var(--color-primary); margin-bottom: 1rem; font-size: 1.1rem;">M.Tech Alumni</h4>
+            <div class="alumni-grid">
+
+              <div class="alumni-card">
+                <h4 class="alumni-name">Shubham Kushwaha</h4>
+                <div class="alumni-degree">M.Tech., 2026</div>
+                <p class="alumni-position">PostGraduate Engineer Trainee at Praneetha EcoCables Pvt. Ltd.</p>
+                <div class="pi-social-links" style="justify-content: flex-start;">
+                  <a href="https://www.linkedin.com/in/kushwaha1999/" target="_blank" rel="noopener" class="social-icon-btn" title="LinkedIn">in</a>
+                </div>
+              </div>
+
+              <div class="alumni-card">
+                <h4 class="alumni-name">Pratiksha Sondkar</h4>
+                <div class="alumni-degree">M.Tech., 2025</div>
+                <p class="alumni-position">Trainee RA, Intas Pharmaceuticals</p>
+                <div class="pi-social-links" style="justify-content: flex-start;">
+                  <a href="https://www.linkedin.com/in/pratiksha-sondkar-6908b8203/" target="_blank" rel="noopener" class="social-icon-btn" title="LinkedIn">in</a>
+                </div>
+              </div>
+
+              <div class="alumni-card">
+                <h4 class="alumni-name">Kaushik Kunte</h4>
+                <div class="alumni-degree">M.Tech., 2024</div>
+                <p class="alumni-position">Senior Engineer, L&amp;T Hydrocarbon Engineering Ltd.</p>
+                <div class="pi-social-links" style="justify-content: flex-start;">
+                  <a href="https://www.linkedin.com/in/kaushik-kunte-124012194/" target="_blank" rel="noopener" class="social-icon-btn" title="LinkedIn">in</a>
+                </div>
+              </div>
+
+              <div class="alumni-card">
+                <h4 class="alumni-name">Pratyasha Bhardwaj</h4>
+                <div class="alumni-degree">M.Tech., 2022</div>
+                <p class="alumni-position">PhD at UQIDAR (IIT Delhi - University of Queensland)</p>
+                <div class="pi-social-links" style="justify-content: flex-start;">
+                  <a href="https://www.linkedin.com/in/pratyasha-bhardwaj-55899b13a/" target="_blank" rel="noopener" class="social-icon-btn" title="LinkedIn">in</a>
+                </div>
+              </div>
+
+              <div class="alumni-card">
+                <h4 class="alumni-name">Kandarp Sojitra</h4>
+                <div class="alumni-degree">M.Tech., 2021</div>
+                <p class="alumni-position">Post Doc Fellow, Scripps Research Centre, La Jolla CA, US</p>
+                <div class="pi-social-links" style="justify-content: flex-start;">
+                  <a href="https://www.linkedin.com/in/kandarp-sojitra-63938963/" target="_blank" rel="noopener" class="social-icon-btn" title="LinkedIn">in</a>
+                </div>
+              </div>
+
+              <div class="alumni-card">
+                <h4 class="alumni-name">Gourav Shukla</h4>
+                <div class="alumni-degree">M.Tech., 2021</div>
+                <p class="alumni-position">Ph.D. at University of Münster, Germany</p>
+                <div class="pi-social-links" style="justify-content: flex-start;">
+                  <a href="https://www.linkedin.com/in/gourav-shukla-319552101/" target="_blank" rel="noopener" class="social-icon-btn" title="LinkedIn">in</a>
+                </div>
+              </div>
+
+              <div class="alumni-card">
+                <h4 class="alumni-name">Samyabrata Chatterjee</h4>
+                <div class="alumni-degree">M.Tech., 2020</div>
+                <p class="alumni-position">Ph.D. at IIT Kharagpur</p>
+                <div class="pi-social-links" style="justify-content: flex-start;">
+                  <a href="https://www.linkedin.com/in/samyabrata-chatterjee-611710123/" target="_blank" rel="noopener" class="social-icon-btn" title="LinkedIn">in</a>
+                </div>
+              </div>
+
+              <div class="alumni-card">
+                <h4 class="alumni-name">Avishek Kumar</h4>
+                <div class="alumni-degree">M.Tech., 2019</div>
+                <p class="alumni-position">Completed Ph.D. at IITB-Monash Research Academy</p>
+                <div class="pi-social-links" style="justify-content: flex-start;">
+                  <a href="https://www.linkedin.com/in/avishek-kumar-bb910616a/" target="_blank" rel="noopener" class="social-icon-btn" title="LinkedIn">in</a>
+                </div>
+              </div>
+
+              <div class="alumni-card">
+                <h4 class="alumni-name">Mayank Vashistha</h4>
+                <div class="alumni-degree">M.Tech., 2018</div>
+                <p class="alumni-position">Completed Ph.D. at University of Limerick</p>
+                <div class="pi-social-links" style="justify-content: flex-start;">
+                  <a href="https://www.linkedin.com/in/mayankvashishtha/" target="_blank" rel="noopener" class="social-icon-btn" title="LinkedIn">in</a>
+                </div>
+              </div>
+
+              <!-- ✏️ ADD MORE ALUMNI HERE — copy an alumni-card block above -->
+
+            </div>
+          </div>
+        </div>
+      </div><!-- /accordion Alumni -->
+
+
+    </div><!-- /container -->
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>MOSAIC Lab</h4>
+          <p>Molecular Simulations, Soft Matter, AI &amp; Computational Biophysics</p>
+          <p style="margin-top:1rem;">IIT Gandhinagar<br>Palaj, Gandhinagar 382355<br>Gujarat, India</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="people.html">People</a></li>
+            <li><a href="research.html">Research</a></li>
+            <li><a href="publications.html">Publications</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Connect</h4>
+          <ul class="footer-links">
+            <li><a href="#">Google Scholar</a></li>
+            <li><a href="#">GitHub</a></li>
+            <li><a href="mailto:your.email@iitgn.ac.in">Email Us</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 MOSAIC Lab, IIT Gandhinagar. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

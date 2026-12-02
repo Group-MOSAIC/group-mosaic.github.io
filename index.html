@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ✏️ CHANGE: Page title shown in browser tab -->
+  <title>MOSAIC Lab — IIT Gandhinagar</title>
+  <meta name="description" content="MOSAIC Lab — Molecular Simulations, Soft Matter, Artificial Intelligence and Computational Biophysics at IIT Gandhinagar">
+
+  <!-- Google Fonts — the design uses these two fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVIGATION BAR
+       
+       ✏️ TO CHANGE: 
+       - Lab name in .nav-brand-text
+       - The "M" icon letter in .nav-brand-icon
+       - Nav link names and hrefs
+       - Move class="active" to the current page's link
+       ============================================================ -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">
+        <img src="images/logo.png" alt="MOSAIC Lab" style="height: 42px; width: auto;">
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="people.html">People</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="teaching.html">Teaching</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+  
+ <!-- ============================================================
+       BANNER
+       
+       ✏️ TO CHANGE:
+       - Edit the paragraphs in .intro-text
+       - Change the stat numbers and labels
+       - Replace the BANNER image (images/lab-group.svg)
+       ============================================================ --> 
+<section class="hero">
+    <div class="slideshow">
+      <div class="slide active">
+        <img src="images/banner_final.png" alt="MOSAIC Lab Banner Photo">
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       INTRO / ABOUT SECTION
+       
+       ✏️ TO CHANGE:
+       - Edit the paragraphs in .intro-text
+       - Change the stat numbers and labels
+       - Replace the intro image (images/lab-group.svg)
+       ============================================================ -->
+  <section class="section">
+    <div class="container">
+      <div class="intro-grid">
+        <div class="intro-text">
+          <h2>About the Lab</h2>
+          <p>
+            The MOSAIC Lab at IIT Gandhinagar investigates the molecular mechanisms that govern  biological systems using computational and data-driven approaches. Our research combines molecular simulations, stochastic and multiscale modeling, enhanced sampling, and AI/ML to understand how biomolecular dynamics influence function, catalysis, transport, and protein folding.
+          </p>
+          <p>
+            We study diverse problems spanning protein conformational dynamics, translation and co translational folding, enzyme catalysis and immobilization, and the discovery of cryptic binding pockets for rational drug design. By integrating physics-based models with machine learning, we aim to uncover hidden molecular mechanisms and develop predictive strategies for designing more effective, sustainable, and therapeutically relevant biomolecular systems.
+          </p>
+          
+        </div>
+        <div class="intro-image">
+          <!-- ✏️ Replace with your group photo -->
+          <img src="images/Group_final.JPG" alt="MOSAIC Lab group photo">
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       HERO SLIDESHOW
+       
+       ✏️ TO CHANGE SLIDES:
+       1. Put your images in the images/ folder (1400×500px recommended)
+       2. Replace src="images/..." with your image filenames
+       3. Change the <h2> title and <p> description for each slide
+       4. The FIRST slide must have class="slide active"
+       5. Add/remove <div class="slide"> blocks for more/fewer slides
+       6. Add/remove matching <button class="slide-dot"> for each slide
+       ============================================================ -->
+ <section class="hero research-slideshow-section">
+    <div class="container" style="height: 100%; position: relative;">
+      
+      <div class="research-slideshow" style="position: relative; width: 100%; height: 100%;">
+
+        <div class="research-slide active">
+          <img src="images/NPC.png" alt="Lab overview">
+          <div class="slide-content">
+            <h2>Welcome to the MOSAIC Lab</h2>
+            <p>Molecular Simulations, Soft Matter, Artificial Intelligence &amp; Computational Biophysics</p>
+          </div>
+        </div>
+        
+         <div class="research-slide">
+          <img src="images/Anushka_Graphical_Abstract.jpg" alt="Anushka_GA">
+          <div class="slide-content">
+            <p>Exploring the conformational dynamics of Laccase</p>
+            
+          </div>
+        </div>
+
+        <div class="research-slide">
+          <img src="images/Routh_Graphical_Abstract2.png" alt="Routh_GA">
+          <div class="slide-content">
+     
+            
+          </div>
+        </div>
+        
+        <div class="research-slide">
+          <img src="images/Yesha_Graphical_Abstract.png" alt="Yesha_GA">
+          <div class="slide-content">
+            
+            <p>Molecular Insights into Transport through the Nuclear Pore Complex</p>
+          </div>
+        </div>
+        
+        <div class="research-slide">
+          <img src="images/KC_Graphical_Abstract.png" alt="KC_GA">
+          <div class="slide-content">
+            
+          </div>
+        </div>
+        
+        <div class="research-slide">
+          <img src="images/Vishwa_Graphical_Abstract.png" alt="Vishwa_GA">
+          <div class="slide-content">
+            
+            <p>Exploring the Stochastic Dynamics of Translation and Protein Folding</p>
+          </div>
+        </div>
+        
+        <div class="research-slide">
+          <img src="images/Anshuman_Graphical_Abstract2.png" alt="Anshuman_GA">
+          <div class="slide-content">
+
+          </div>
+        </div>
+
+        <div class="research-slide">
+          <img src="images/Group_pic1.jpeg" alt="Team photo">
+          <div class="slide-content">
+            <h2>Join Our Team</h2>
+            <p>We are always looking for motivated students and researchers</p>
+          </div>
+        </div>
+
+        <button class="slide-arrow prev" aria-label="Previous slide">&#8249;</button>
+        <button class="slide-arrow next" aria-label="Next slide">&#8250;</button>
+
+        <div class="slide-dots">
+          <button class="research-dot active" aria-label="Slide 1"></button>
+          <button class="research-dot" aria-label="Slide 2"></button>
+          <button class="research-dot" aria-label="Slide 3"></button>
+          <button class="research-dot" aria-label="Slide 4"></button>
+          <button class="research-dot" aria-label="Slide 5"></button>
+          <button class="research-dot" aria-label="Slide 6"></button>
+          <button class="research-dot" aria-label="Slide 7"></button>
+          <button class="research-dot" aria-label="Slide 8"></button>
+          
+        </div>
+        
+      </div>
+    </div>
+  </section>
+  <!-- ============================================================
+       FOOTER
+       
+       ✏️ TO CHANGE:
+       - Lab description, address, email, phone
+       - Quick links
+       - Copyright year
+       ============================================================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>MOSAIC Lab</h4>
+          <p>Molecular Simulations, Soft Matter, Artificial Intelligence &amp; Computational Biophysics</p>
+          <p style="margin-top:1rem;">
+            IIT Gandhinagar<br>
+            Palaj, Gandhinagar 382355<br>
+            Gujarat, India
+          </p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="people.html">People</a></li>
+            <li><a href="research.html">Research</a></li>
+            <li><a href="publications.html">Publications</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Connect</h4>
+          <ul class="footer-links">
+            <!-- ✏️ Replace # with your actual links -->
+            <li><a href="https://scholar.google.com/citations?user=hWy2PEwAAAAJ&hl=en&oi=ao">Google Scholar</a></li>
+            
+            <li><a href="https://x.com/SM_Group_IITGN">Twitter / X</a></li>
+            <li><a href="mailto:mithunr@iitgn.ac.in">Email Us</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <!-- ✏️ Change the year and PI name -->
+        &copy; 2026 MOSAIC Lab, IIT Gandhinagar. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
