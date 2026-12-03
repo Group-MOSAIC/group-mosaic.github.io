@@ -201,6 +201,21 @@ body::before {
   background: var(--color-primary-dark);
 }
 
+.hero-banner,
+.hero-banner .slideshow,
+.hero-banner .slide {
+  position: relative;
+  height: auto !important;
+}
+
+.hero-banner .slide img {
+  position: static;
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
 .research-slideshow-section {
   height: 650px;
 }
